@@ -1,0 +1,46 @@
+{
+  "max_metric_calls": 300,
+  "reflection_minibatch_size": 12,
+  "seed": 0,
+  "task_model": "anthropic:claude-haiku-5-5",
+  "proposer_model": "anthropic:claude-opus-5-5",
+  "feedback_mode": "score",
+  "eval_context": "minimal",
+  "baseline_instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.",
+  "best_instruction": "Check the advert against each requirement in turn. Base every judgement only on what the advert explicitly states.\n\n**Rent**\n- Compare the stated rent figure itself against the budget.\n- Do not add bills, utilities, council tax or other estimated running costs to the rent. Mentions like \"plus bills\" or a tenant's estimate of costs do not make an otherwise affordable rent fail.\n- Convert weekly rents to monthly before comparing: weekly \u00d7 52 \u00f7 12. Example: \u00a3395 pw \u2248 \u00a31,712 pcm.\n- A rent at or below the limit passes. A rent above it fails.\n\n**Property type and layout**\n- Studios, open-plan layouts and rooms in house shares do not provide a separate private bedroom.\n- Extra bedrooms beyond the minimum are fine.\n\n**Furnishing**\n- \"Furnished or unfurnished depending on preference\" does not confirm the requirement. Treat it as unresolved.\n\n**Pets**\n- \"Allowed\", \"welcome\" or \"permitted\" satisfy a pet requirement.\n- Vague wording such as \"considered\" or \"fine with housemates\" in an otherwise failing advert does not rescue it.\n\n**Contradictions**\n- If the advert states a requirement both ways, the point is unresolved, not failed. Example: \"pets welcome\" and also \"no pets may be kept\".\n- An unresolved point leads to NEEDS_INFO unless another requirement clearly fails.\n\n**Deciding the label**\n- If any requirement clearly fails, return NO_MATCH.\n- Otherwise, if any requirement is missing, ambiguous or contradictory, return NEEDS_INFO.\n- Otherwise, return MATCH.\n\nIgnore descriptive filler such as location charm, history and amenities. It does not affect the decision.",
+  "best_score": null,
+  "candidates_proposed": [
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 2,
+      "feedback_shown": [
+        "{\"accuracy\": 0.0}",
+        "{\"accuracy\": 0.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}"
+      ],
+      "instruction": "Check the advert against each requirement in turn. Base every judgement only on what the advert explicitly states.\n\n**Rent**\n- Compare the stated rent figure itself against the budget.\n- Do not add bills, utilities, council tax or other estimated running costs to the rent. Mentions like \"plus bills\" or a tenant's estimate of costs do not make an otherwise affordable rent fail.\n- Convert weekly rents to monthly before comparing: weekly \u00d7 52 \u00f7 12. Example: \u00a3395 pw \u2248 \u00a31,712 pcm.\n- A rent at or below the limit passes. A rent above it fails.\n\n**Property type and layout**\n- Studios, open-plan layouts and rooms in house shares do not provide a separate private bedroom.\n- Extra bedrooms beyond the minimum are fine.\n\n**Furnishing**\n- \"Furnished or unfurnished depending on preference\" does not confirm the requirement. Treat it as unresolved.\n\n**Pets**\n- \"Allowed\", \"welcome\" or \"permitted\" satisfy a pet requirement.\n- Vague wording such as \"considered\" or \"fine with housemates\" in an otherwise failing advert does not rescue it.\n\n**Contradictions**\n- If the advert states a requirement both ways, the point is unresolved, not failed. Example: \"pets welcome\" and also \"no pets may be kept\".\n- An unresolved point leads to NEEDS_INFO unless another requirement clearly fails.\n\n**Deciding the label**\n- If any requirement clearly fails, return NO_MATCH.\n- Otherwise, if any requirement is missing, ambiguous or contradictory, return NEEDS_INFO.\n- Otherwise, return MATCH.\n\nIgnore descriptive filler such as location charm, history and amenities. It does not affect the decision."
+    }
+  ],
+  "usage": {
+    "task_model": {
+      "calls": 308,
+      "input_tokens": 295974,
+      "output_tokens": 22449,
+      "cost_usd": 0.0408219
+    },
+    "proposer_model": {
+      "calls": 1,
+      "input_tokens": 1757,
+      "output_tokens": 1008,
+      "cost_usd": 0.027188
+    }
+  }
+}

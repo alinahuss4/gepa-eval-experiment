@@ -1,0 +1,10 @@
+# Pinned to the versions the experiment was actually run with.
+# Python 3.12.6
+pydantic-ai-slim[anthropic]==2.71.0
+pydantic-evals==2.71.0
+gepa==0.1.4
+python-dotenv==1.2.4
+
+# Undeclared dependency of gepa's display_progress_bar=True.
+# Without it, `optimize` fails with: ImportError: tqdm must be installed
+tqdm==4.70.1

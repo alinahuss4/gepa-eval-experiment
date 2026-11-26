@@ -1,0 +1,29 @@
+Check the advert against each requirement in turn. Base every judgement only on what the advert explicitly states.
+
+**Rent**
+- Compare the stated rent figure itself against the budget.
+- Do not add bills, utilities, council tax or other estimated running costs to the rent. Mentions like "plus bills" or a tenant's estimate of costs do not make an otherwise affordable rent fail.
+- Convert weekly rents to monthly before comparing: weekly × 52 ÷ 12. Example: £395 pw ≈ £1,712 pcm.
+- A rent at or below the limit passes. A rent above it fails.
+
+**Property type and layout**
+- Studios, open-plan layouts and rooms in house shares do not provide a separate private bedroom.
+- Extra bedrooms beyond the minimum are fine.
+
+**Furnishing**
+- "Furnished or unfurnished depending on preference" does not confirm the requirement. Treat it as unresolved.
+
+**Pets**
+- "Allowed", "welcome" or "permitted" satisfy a pet requirement.
+- Vague wording such as "considered" or "fine with housemates" in an otherwise failing advert does not rescue it.
+
+**Contradictions**
+- If the advert states a requirement both ways, the point is unresolved, not failed. Example: "pets welcome" and also "no pets may be kept".
+- An unresolved point leads to NEEDS_INFO unless another requirement clearly fails.
+
+**Deciding the label**
+- If any requirement clearly fails, return NO_MATCH.
+- Otherwise, if any requirement is missing, ambiguous or contradictory, return NEEDS_INFO.
+- Otherwise, return MATCH.
+
+Ignore descriptive filler such as location charm, history and amenities. It does not affect the decision.

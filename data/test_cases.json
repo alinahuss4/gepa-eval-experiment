@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "purpose": "Held-out test set. Fresh wording and combinations relative to the training and validation cases, written before any result on it was seen. Used only for the final assessment.",
+    "generated_by": "claude-opus-5 (Claude Code session), hand-authored",
+    "generated_on": "2026-11-22",
+    "labels": {"MATCH": 13, "NO_MATCH": 14, "NEEDS_INFO": 13},
+    "note": "Gold labels encode the full rubric (label definitions and edge-case rules). The task model is NOT given that rubric, only the four bare requirements; recovering the rubric from evaluation feedback is what the experiment tests."
+  },
+  "cases": [
+    {
+      "id": "test-01",
+      "split": "test",
+      "scenarios": ["straightforward match"],
+      "advert": "One bedroom flat in Harrow, GBP 1,320 per calendar month. The flat is furnished. There is one separate bedroom, a living room and a kitchen. Cats are allowed.",
+      "expected_label": "MATCH",
+      "explanation": "Rent GBP 1,320 is under the cap, the flat is furnished with one separate bedroom, and cats are allowed."
+    },
+    {
+      "id": "test-02",
+      "split": "test",
+      "scenarios": ["weekly rent", "straightforward match"],
+      "advert": "Two bedroom flat in Ealing at GBP 350 per week. Furnished, with beds, sofas and a dining table included. Two separate bedrooms and a reception room. Pets welcome.",
+      "expected_label": "MATCH",
+      "explanation": "GBP 350 per week is GBP 1,516.67 per calendar month, under the cap, and the furnished two bedroom flat welcomes pets."
+    },
+    {
+      "id": "test-03",
+      "split": "test",
+      "scenarios": ["rent exactly at cap", "straightforward match"],
+      "advert": "Two bedroom flat in Acton. The rent is GBP 1,700 per calendar month. Fully furnished. Two separate bedrooms plus a sitting room. Cats are permitted.",
+      "expected_label": "MATCH",
+      "explanation": "Exactly GBP 1,700 per calendar month passes the cap, and the flat is fully furnished with two separate bedrooms and cats permitted."
+    },
+    {
+      "id": "test-04",
+      "split": "test",
+      "scenarios": ["weekly rent", "rent close to limit"],
+      "advert": "One bedroom flat in Hanwell, GBP 391 per week. Furnished throughout. One separate bedroom and a bright lounge. Cats welcome.",
+      "expected_label": "MATCH",
+      "explanation": "GBP 391 per week is GBP 1,694.33 per calendar month, just inside the cap, and the furnished one bedroom flat welcomes cats."
+    },
+    {
+      "id": "test-05",
+      "split": "test",
+      "scenarios": ["key facts buried in long text", "irrelevant details"],
+      "advert": "A pleasant two bedroom apartment on the third floor of a mansion block in Wembley, within easy reach of the stadium and the retail park beyond it. The block was refurbished in 2019 and the communal stairwell is carpeted and well lit. There is a porter on duty on weekday mornings and a dedicated recycling room on the ground floor. The apartment has two bedrooms, both of which are separate rooms off a central corridor, a reception room with a serving hatch through to the kitchen, and a bathroom with a shower over the bath. The flat is let furnished and an inventory is held on file. Mobile reception is good on all networks. The rent is set at GBP 1,655 per calendar month. A cat is permitted at the property by agreement already in place with the freeholder.",
+      "expected_label": "MATCH",
+      "explanation": "Buried in the long description, the rent is GBP 1,655, there are two separate bedrooms, the flat is let furnished, and a cat is permitted."
+    },
+    {
+      "id": "test-06",
+      "split": "test",
+      "scenarios": ["bills to be ignored", "straightforward match"],
+      "advert": "One bedroom flat in Kingsbury. GBP 1,640 per calendar month, with bills on top at approximately GBP 210 a month covering gas, electricity, water and council tax. Furnished. One separate bedroom and a separate kitchen. Cats are allowed.",
+      "expected_label": "MATCH",
+      "explanation": "Only rent counts, so GBP 1,640 is under the cap despite the separate bills, and the furnished one bedroom flat allows cats."
+    },
+    {
+      "id": "test-07",
+      "split": "test",
+      "scenarios": ["straightforward match"],
+      "advert": "Three bedroom flat available in Colindale, GBP 1,500 per calendar month. Furnished. Three separate bedrooms, a large living room and a family bathroom. Cats are fine with the landlord.",
+      "expected_label": "MATCH",
+      "explanation": "Rent GBP 1,500 is under the cap and the furnished three bedroom flat has separate bedrooms with cats accepted."
+    },
+    {
+      "id": "test-08",
+      "split": "test",
+      "scenarios": ["self-contained wording variation"],
+      "advert": "A self-contained lower ground floor flat in Mill Hill with its own entrance from the side of the building, shared with nobody. Rent GBP 1,580 per calendar month. Furnished. One bedroom, which is a separate room, plus a living room and a kitchen. One cat is welcome.",
+      "expected_label": "MATCH",
+      "explanation": "The flat is self-contained with its own entrance and a separate bedroom, furnished at GBP 1,580, and one cat is welcome."
+    },
+    {
+      "id": "test-09",
+      "split": "test",
+      "scenarios": ["irrelevant details", "straightforward match"],
+      "advert": "One bedroom flat in Barnet. Fourteen minutes on foot to the tube, two bakeries and a hardware shop on the high street, and street cleaning on Thursdays. The boiler was serviced in September. Rent GBP 1,425 pcm. Furnished. One separate bedroom. Pets welcome.",
+      "expected_label": "MATCH",
+      "explanation": "Rent GBP 1,425 is under the cap and the advert confirms a furnished one bedroom flat with pets welcome, the local detail being irrelevant."
+    },
+    {
+      "id": "test-10",
+      "split": "test",
+      "scenarios": ["weekly rent", "straightforward match"],
+      "advert": "Two bedroom flat in Edgware offered at GBP 385 per week. Furnished to a good standard. Two separate bedrooms and a separate reception room. Cats accepted.",
+      "expected_label": "MATCH",
+      "explanation": "GBP 385 per week is GBP 1,668.33 per calendar month, under the cap, and the furnished two bedroom flat accepts cats."
+    },
+    {
+      "id": "test-11",
+      "split": "test",
+      "scenarios": ["rent close to limit", "straightforward match"],
+      "advert": "Two bedroom flat in Finchley, GBP 1,690 per calendar month. Furnished throughout. Two separate bedrooms, a reception room and a modern kitchen. Cats permitted.",
+      "expected_label": "MATCH",
+      "explanation": "Rent GBP 1,690 is just inside the cap and the flat is furnished with two separate bedrooms and cats permitted."
+    },
+    {
+      "id": "test-12",
+      "split": "test",
+      "scenarios": ["furnishing wording variation"],
+      "advert": "One bedroom flat in Muswell Hill at GBP 1,350 per calendar month. The flat comes with all furniture included and the tenant need bring nothing but personal effects. One separate bedroom and a sitting room. A cat is allowed.",
+      "expected_label": "MATCH",
+      "explanation": "All furniture is included, which confirms furnished, and the one bedroom flat is GBP 1,350 with a cat allowed."
+    },
+    {
+      "id": "test-13",
+      "split": "test",
+      "scenarios": ["straightforward match"],
+      "advert": "Self-contained first floor flat in Crouch End. Two bedroom layout, both bedrooms separate, with a reception room and a galley kitchen. Rent GBP 1,610 per calendar month. Furnished. The landlord accepts cats.",
+      "expected_label": "MATCH",
+      "explanation": "A self-contained two bedroom flat with separate bedrooms, furnished at GBP 1,610, and the landlord accepts cats."
+    },
+    {
+      "id": "test-14",
+      "split": "test",
+      "scenarios": ["rent over cap", "straightforward failure"],
+      "advert": "One bedroom flat in Palmers Green, GBP 1,795 per calendar month. Furnished. One separate bedroom and a private balcony. Cats are allowed.",
+      "expected_label": "NO_MATCH",
+      "explanation": "Rent of GBP 1,795 per calendar month exceeds the GBP 1,700 cap, which is a definite failure."
+    },
+    {
+      "id": "test-15",
+      "split": "test",
+      "scenarios": ["weekly rent", "rent over cap"],
+      "advert": "One bedroom flat in Winchmore Hill at GBP 405 per week. Furnished with one separate bedroom and a south facing lounge. Cats welcome.",
+      "expected_label": "NO_MATCH",
+      "explanation": "GBP 405 per week is GBP 1,755 per calendar month, which is over the GBP 1,700 cap."
+    },
+    {
+      "id": "test-16",
+      "split": "test",
+      "scenarios": ["studio", "straightforward failure"],
+      "advert": "Furnished studio flat in Southgate, GBP 1,300 per calendar month. A single open plan room with a kitchen along one wall and a separate shower room. Cats are allowed.",
+      "expected_label": "NO_MATCH",
+      "explanation": "A studio with a single open plan room has no separate bedroom, so the accommodation requirement fails."
+    },
+    {
+      "id": "test-17",
+      "split": "test",
+      "scenarios": ["room in shared flat", "straightforward failure"],
+      "advert": "Furnished double room available in a three bedroom flat share in Cockfosters, GBP 950 per calendar month. The kitchen, bathroom and living room are shared with two other tenants. Pets are fine with everyone in the flat.",
+      "expected_label": "NO_MATCH",
+      "explanation": "This is a room in a flat share with shared kitchen and bathroom rather than a self-contained flat, so the accommodation requirement fails."
+    },
+    {
+      "id": "test-18",
+      "split": "test",
+      "scenarios": ["unfurnished", "straightforward failure"],
+      "advert": "Two bedroom flat in Enfield, GBP 1,480 per calendar month, offered unfurnished. Two separate bedrooms, a reception room and a fitted kitchen. Cats are allowed.",
+      "expected_label": "NO_MATCH",
+      "explanation": "The flat is offered unfurnished, which explicitly fails the furnished requirement."
+    },
+    {
+      "id": "test-19",
+      "split": "test",
+      "scenarios": ["no pets", "straightforward failure"],
+      "advert": "One bedroom furnished flat in Ponders End, GBP 1,390 per calendar month. One separate bedroom, a bathroom and a kitchen. No pets permitted at this property.",
+      "expected_label": "NO_MATCH",
+      "explanation": "No pets are permitted, which explicitly fails the requirement that a cat be allowed."
+    },
+    {
+      "id": "test-20",
+      "split": "test",
+      "scenarios": ["weekly rent", "rent close to limit", "rent over cap"],
+      "advert": "One bedroom flat in Tottenham Hale, GBP 398 per week. Furnished with a separate bedroom and an open plan living space. Cats welcome.",
+      "expected_label": "NO_MATCH",
+      "explanation": "GBP 398 per week is GBP 1,724.67 per calendar month, which is just over the GBP 1,700 cap."
+    },
+    {
+      "id": "test-21",
+      "split": "test",
+      "scenarios": ["definite failure alongside missing information"],
+      "advert": "Two bedroom flat in Chingford, GBP 1,520 per calendar month. The property is let unfurnished. Two separate bedrooms and a reception room. Available from early next month, viewings by appointment.",
+      "expected_label": "NO_MATCH",
+      "explanation": "The flat is let unfurnished, a definite failure, and that outweighs the advert saying nothing about pets."
+    },
+    {
+      "id": "test-22",
+      "split": "test",
+      "scenarios": ["two definite failures", "studio", "rent over cap"],
+      "advert": "Furnished studio apartment in Woodford with a gym in the basement, GBP 1,760 per calendar month. Open plan living and sleeping area. Cats considered.",
+      "expected_label": "NO_MATCH",
+      "explanation": "Two requirements fail outright: a studio has no separate bedroom and GBP 1,760 exceeds the rent cap."
+    },
+    {
+      "id": "test-23",
+      "split": "test",
+      "scenarios": ["no pets", "key facts buried in long text"],
+      "advert": "A handsome two bedroom flat occupying the upper floor of a converted Edwardian house in Wanstead, set back from the road behind a low brick wall and a line of mature shrubs. The property has been maintained to a high standard by the current owner, who has held it for eleven years. Accommodation comprises two separate bedrooms, a generous reception room with a cast iron fireplace, and a kitchen fitted along two walls with space for a small breakfast table. The flat is offered furnished, including the bookcases in the reception room. The rent is GBP 1,600 per calendar month. There is a residents parking scheme and the station is a nine minute walk. The landlord does not allow pets of any description at the property. References and a deposit will be required before the tenancy starts.",
+      "expected_label": "NO_MATCH",
+      "explanation": "Late in the long description the landlord does not allow pets of any description, which explicitly fails the cat requirement."
+    },
+    {
+      "id": "test-24",
+      "split": "test",
+      "scenarios": ["definite failure alongside conditional information"],
+      "advert": "One bedroom flat in Ilford at GBP 1,450 per calendar month. The flat is unfurnished. One separate bedroom and a separate kitchen. Pets by arrangement with the landlord.",
+      "expected_label": "NO_MATCH",
+      "explanation": "The flat is unfurnished, a definite failure, which takes precedence over the conditional pets by arrangement."
+    },
+    {
+      "id": "test-25",
+      "split": "test",
+      "scenarios": ["rent over cap", "definite failure alongside missing information"],
+      "advert": "Two bedroom flat in Romford, GBP 1,850 per calendar month. Two separate bedrooms, a reception room and a bathroom. Cats are allowed. Please ask the agent about the furnishing arrangements.",
+      "expected_label": "NO_MATCH",
+      "explanation": "Rent of GBP 1,850 exceeds the cap, a definite failure, and that outweighs the furnishing being left unstated."
+    },
+    {
+      "id": "test-26",
+      "split": "test",
+      "scenarios": ["studio", "straightforward failure"],
+      "advert": "A compact furnished studio room in Hornchurch, GBP 1,100 per calendar month, with its own shower room and a kitchenette in the corner of the main room. There is no separate bedroom. Cats are accepted.",
+      "expected_label": "NO_MATCH",
+      "explanation": "The advert states there is no separate bedroom, so the accommodation requirement explicitly fails."
+    },
+    {
+      "id": "test-27",
+      "split": "test",
+      "scenarios": ["weekly rent", "rent over cap"],
+      "advert": "Two bedroom flat in Upminster, GBP 450 per week. Furnished, with two separate bedrooms and a large reception room. Cats welcome.",
+      "expected_label": "NO_MATCH",
+      "explanation": "GBP 450 per week is GBP 1,950 per calendar month, well over the GBP 1,700 cap."
+    },
+    {
+      "id": "test-28",
+      "split": "test",
+      "scenarios": ["conditional pet permission"],
+      "advert": "One bedroom flat in Barking, GBP 1,490 per calendar month. Furnished. One separate bedroom, a bathroom and a kitchen. Pets considered.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "Pets considered is conditional rather than confirmed, so the cat requirement is unresolved while nothing else fails."
+    },
+    {
+      "id": "test-29",
+      "split": "test",
+      "scenarios": ["conditional pet permission"],
+      "advert": "Two bedroom flat in Dagenham at GBP 1,560 per calendar month. Furnished with two separate bedrooms and a sitting room. Cats by prior arrangement with the landlord.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "Cats by prior arrangement is conditional rather than confirmed, so the cat requirement is unresolved while nothing else fails."
+    },
+    {
+      "id": "test-30",
+      "split": "test",
+      "scenarios": ["part-furnished"],
+      "advert": "One bedroom flat in Rainham, GBP 1,470 per calendar month. The flat is part-furnished, with the kitchen appliances and a wardrobe remaining. One separate bedroom and a living room. Cats are allowed.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "Part-furnished neither confirms nor denies the furnished requirement, so it is ambiguous while nothing else fails."
+    },
+    {
+      "id": "test-31",
+      "split": "test",
+      "scenarios": ["furnishing optional"],
+      "advert": "Two bedroom flat in Feltham, GBP 1,620 per calendar month, available either furnished or unfurnished according to what the tenant prefers. Two separate bedrooms and a reception room. Cats welcome.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "Furnished or unfurnished leaves the furnishing undetermined, so the requirement is ambiguous while nothing else fails."
+    },
+    {
+      "id": "test-32",
+      "split": "test",
+      "scenarios": ["missing information", "furnishing not stated", "key facts buried in long text"],
+      "advert": "An attractive one bedroom flat in Hounslow, positioned on the second floor of a small block of twelve with a well tended front garden maintained by the managing agent. The flat looks out over the garden to the front and over allotments to the rear, which makes it unusually quiet for the area. Internally there is one separate bedroom with a built in cupboard, a reception room, a kitchen with a window and a bathroom with a heated towel rail. The windows were replaced two years ago and the heating is a modern combination boiler. The rent is GBP 1,440 per calendar month. Cats are allowed at the property. There is a bicycle store in the basement and the bus stop is immediately outside.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "Rent, the separate bedroom and cats are confirmed in the long description, but the advert never says whether the flat is furnished."
+    },
+    {
+      "id": "test-33",
+      "split": "test",
+      "scenarios": ["missing information", "pets not mentioned", "irrelevant details"],
+      "advert": "Two bedroom flat in Isleworth on the first floor of a purpose built block, GBP 1,595 per calendar month. The block has a lift, a bin store and a small visitor car park. Two separate bedrooms, a reception room and a kitchen. The flat is let furnished and the inventory is attached to the tenancy. The nearest supermarket is a five minute walk and the river path is nearby. A guarantor may be requested.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "Rent, two separate bedrooms and furnished are all confirmed, but the advert says nothing about pets."
+    },
+    {
+      "id": "test-34",
+      "split": "test",
+      "scenarios": ["marketing language implying a requirement"],
+      "advert": "One bedroom flat in Twickenham, GBP 1,530 per calendar month. Furnished. One separate bedroom and a quiet rear aspect. A real haven for animal lovers, with the green and the riverside walks only minutes away.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "A haven for animal lovers implies but does not state that a cat is permitted, so the cat requirement is unresolved."
+    },
+    {
+      "id": "test-35",
+      "split": "test",
+      "scenarios": ["marketing language implying a requirement", "furnishing"],
+      "advert": "One bedroom flat in Teddington, GBP 1,480 per calendar month. Styled and ready to live in from day one, so there is nothing for you to do but unpack. One separate bedroom and a separate kitchen. Cats are allowed.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "Ready to live in from day one implies but does not state that the flat is furnished, so the furnishing requirement is unresolved."
+    },
+    {
+      "id": "test-36",
+      "split": "test",
+      "scenarios": ["contradiction"],
+      "advert": "One bedroom flat in Hampton, GBP 1,550 per calendar month. Furnished with one separate bedroom and a living room. Cats welcome at this property. Please note that the tenancy agreement states no cats may be kept.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "The advert says cats are welcome and also that no cats may be kept, a direct contradiction about the cat requirement with nothing else failing."
+    },
+    {
+      "id": "test-37",
+      "split": "test",
+      "scenarios": ["contradiction"],
+      "advert": "Two bedroom flat in Kingston, GBP 1,660 per calendar month. The flat is fully furnished to a high standard. Two separate bedrooms and a reception room. The property is let unfurnished. Cats are allowed.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "The advert says the flat is fully furnished and also that it is let unfurnished, a direct contradiction about furnishing with nothing else failing."
+    },
+    {
+      "id": "test-38",
+      "split": "test",
+      "scenarios": ["contradiction", "rent"],
+      "advert": "One bedroom flat in Surbiton advertised at GBP 1,680 per calendar month. Furnished, with one separate bedroom and a kitchen. The rent payable under the tenancy is GBP 1,810 per calendar month. Cats are allowed.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "The advert gives two different rents, GBP 1,680 and GBP 1,810, one inside the cap and one outside, leaving the rent requirement unresolved."
+    },
+    {
+      "id": "test-39",
+      "split": "test",
+      "scenarios": ["missing information", "rent not stated"],
+      "advert": "One bedroom furnished flat in Chessington with a separate bedroom, a living room and a kitchen. Rent on application to the agent. Cats welcome. Available now.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "Rent on application means the rent is not stated, so the rent requirement cannot be checked while nothing else fails."
+    },
+    {
+      "id": "test-40",
+      "split": "test",
+      "scenarios": ["missing information", "bedroom count not stated"],
+      "advert": "A well presented flat in Hampton Hill, available furnished at GBP 1,505 per calendar month. Recently redecorated with a smart kitchen and a modern bathroom. Cats are welcome at this property.",
+      "expected_label": "NEEDS_INFO",
+      "explanation": "The advert never says how many bedrooms there are or whether any bedroom is separate, so the accommodation requirement is missing while nothing fails."
+    }
+  ]
+}

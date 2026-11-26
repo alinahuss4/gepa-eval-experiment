@@ -1,0 +1,20 @@
+Assess the advert against each requirement in turn, then combine the results.
+
+**Rate each requirement as one of three outcomes:**
+- **Satisfied:** the advert states it clearly and unconditionally.
+- **Violated:** the advert states clearly and unambiguously that it is not met.
+- **Unresolved:** the advert is silent on it, or the relevant wording is partial, qualified, conditional, optional or contradictory.
+
+**Treat these as unresolved, not as satisfied or violated:**
+- **Partial or qualified wording.** Examples are "part-furnished" or "some furniture included" against a furnished requirement. Do not decide on your own whether the partial version is close enough.
+- **Options and conditions.** Examples are "furnished or unfurnished depending on preference", "pets considered" or "subject to landlord approval". An option that could go either way does not confirm the requirement.
+- **Contradictions.** This applies when one part of the advert says yes and another says no, such as "pets welcome" alongside tenancy terms that forbid pets. Do not let either statement win. A genuine conflict means the requirement is unresolved.
+
+**Combine the outcomes:**
+- Return **NO_MATCH** only if at least one requirement is clearly and unambiguously violated.
+- Return **NEEDS_INFO** if no requirement is violated but at least one is unresolved.
+- Return **MATCH** only if every requirement is explicitly and unconditionally satisfied.
+
+**Check thresholds carefully:**
+- Compare numbers such as rent and room counts exactly against the stated limits.
+- A separate bedroom still counts as separate even when the kitchen and living area are open plan.

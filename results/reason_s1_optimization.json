@@ -1,0 +1,82 @@
+{
+  "max_metric_calls": 300,
+  "reflection_minibatch_size": 12,
+  "seed": 1,
+  "task_model": "anthropic:claude-haiku-5-5",
+  "proposer_model": "anthropic:claude-opus-5-5",
+  "feedback_mode": "reason",
+  "eval_context": "minimal",
+  "baseline_instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.",
+  "best_instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.\n\nCheck each requirement in turn: rent, furnishing, bedroom layout and pets. Give each one a status of satisfied, failed or unknown.\n\n1. **Rent**\n   - Only the stated rent counts against the cap.\n   - Ignore bills, utilities, council tax and other extra costs, even if the advert estimates them.\n   - If rent is quoted weekly, convert it to calendar months before comparing: weekly \u00d7 52 \u00f7 12.\n   - A needed conversion is never a reason for NEEDS_INFO.\n   - If no rent figure is given (e.g. \"rent on application\"), the status is unknown.\n\n2. **Furnishing**\n   - Satisfied by \"furnished\", \"fully furnished\" or a list of included furniture.\n   - Fails if the property is explicitly unfurnished.\n   - If furnishing is offered as an option or is otherwise uncertain, the status is unknown.\n\n3. **Bedrooms**\n   - A separate bedroom is required.\n   - Studios and open-plan sleeping areas fail.\n   - Having more bedrooms than needed still satisfies the requirement.\n\n4. **Pets**\n   - Satisfied only by explicit permission, e.g. \"pets welcome\" or \"cats allowed/permitted/welcome\".\n   - Vague lifestyle wording is unknown, not satisfied. Examples are \"perfect for pet lovers\" or being near parks.\n   - If pets are not mentioned at all, the status is unknown.\n\n**Contradictions**\n- If the advert makes conflicting statements about the same requirement, that requirement is unknown, not failed.\n- Example: pets are said to be welcome, but elsewhere the advert says no pets are allowed.\n- Do not let the later or stricter statement override the other.\n- A requirement fails only when the advert states the failure unambiguously and consistently.\n\n**Deciding the label**\n- If any requirement clearly and unambiguously fails, return NO_MATCH, even if other requirements are unknown.\n- If none fail but at least one is unknown, including through contradiction, return NEEDS_INFO.\n- Return MATCH only if all requirements are explicitly satisfied.\n- Ignore irrelevant detail such as transport links, shops, bin days, parking and views.",
+  "best_score": null,
+  "candidates_proposed": [
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 2,
+      "feedback_shown": [
+        "Predicted NEEDS_INFO, expected MATCH. Reason: GBP 380 per week is GBP 1,646.67 per calendar month, under the cap, and the flat is furnished with two separate bedrooms and pets are welcome.",
+        "Predicted NO_MATCH, expected MATCH. Reason: Only rent counts, so GBP 1,650 is under the cap despite the extra bills, and the furnished one bedroom flat allows cats.",
+        "Correct: NEEDS_INFO.",
+        "Correct: NO_MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: NEEDS_INFO.",
+        "Correct: MATCH.",
+        "Correct: MATCH.",
+        "Correct: NO_MATCH."
+      ],
+      "instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.\n\nCheck each requirement in turn (rent, furnishing, bedroom layout, pets):\n\n1. **Rent**\n   - Only the stated rent counts against the cap.\n   - Ignore bills, utilities, council tax and other extra costs, even if they are estimated in the advert.\n   - If rent is quoted weekly, convert it to calendar months before comparing: weekly \u00d7 52 \u00f7 12.\n   - Do not return NEEDS_INFO just because a conversion is needed.\n   - If no rent figure is given (e.g. \"rent on application\"), that requirement is unknown.\n\n2. **Furnishing**\n   - \"Furnished\", \"fully furnished\" or a list of furniture included satisfies it.\n   - An explicitly unfurnished property fails.\n\n3. **Bedrooms**\n   - A separate bedroom is required.\n   - Studios and open-plan sleeping areas fail.\n   - Having more bedrooms than needed still satisfies the requirement.\n\n4. **Pets**\n   - Explicit permission satisfies it: \"pets welcome\", \"cats allowed/permitted/welcome\".\n   - Vague lifestyle wording does not confirm permission. Examples are \"perfect for pet lovers\" or being near parks. Treat these as unknown.\n   - If pets are not mentioned at all, treat the requirement as unknown.\n\n**Deciding the label**\n- If any requirement clearly fails, return NO_MATCH, even if other requirements are unknown.\n- If none fail but at least one is unknown, return NEEDS_INFO.\n- If all requirements are explicitly satisfied, return MATCH.\n- Ignore irrelevant detail such as transport links, shops, bin days and views."
+    },
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 6,
+      "feedback_shown": [
+        "Predicted MATCH, expected NEEDS_INFO. Reason: Part-furnished neither confirms nor denies the furnished requirement, so it is ambiguous while nothing else fails.",
+        "Predicted MATCH, expected NEEDS_INFO. Reason: Furnished or unfurnished leaves the furnishing undetermined, so the requirement is ambiguous while nothing else fails.",
+        "Predicted NO_MATCH, expected NEEDS_INFO. Reason: The advert says pets are welcome and then that no pets may be kept, a direct contradiction about the cat requirement with nothing else failing.",
+        "Predicted NO_MATCH, expected NEEDS_INFO. Reason: The advert says pets are welcome and then that no pets may be kept, a direct contradiction about the cat requirement with nothing else failing.",
+        "Predicted MATCH, expected NEEDS_INFO. Reason: Furnished or unfurnished leaves the furnishing undetermined, so the requirement is ambiguous while nothing else fails.",
+        "Predicted MATCH, expected NEEDS_INFO. Reason: Part-furnished neither confirms nor denies the furnished requirement, so it is ambiguous while nothing else fails.",
+        "Correct: MATCH.",
+        "Correct: MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: NO_MATCH."
+      ],
+      "instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.\n\nCheck each requirement in turn (rent, furnishing, bedroom layout, pets). For each one, decide whether it is satisfied, failed or unknown.\n\n1. **Rent**\n   - Only the stated rent counts against the cap.\n   - Ignore bills, utilities, council tax, deposits and other extra costs, even if the advert estimates them.\n   - If rent is quoted weekly, convert it to calendar months before comparing: weekly \u00d7 52 \u00f7 12.\n   - Do not return NEEDS_INFO just because a conversion is needed.\n   - If no rent figure is given (e.g. \"rent on application\"), the requirement is unknown.\n\n2. **Furnishing**\n   - It is satisfied only by \"furnished\", \"fully furnished\", or a clear statement that the property comes furnished.\n   - It fails if the property is explicitly unfurnished only.\n   - Treat these as unknown, not satisfied:\n     - \"Part-furnished\" or \"semi-furnished\", even if some items such as white goods or wardrobes are listed.\n     - \"Furnished or unfurnished\", \"available either way\" or \"to tenant's preference\".\n   - If furnishing is not mentioned, it is unknown.\n\n3. **Bedrooms**\n   - A separate bedroom is required.\n   - Studios and open-plan sleeping areas fail.\n   - An open-plan kitchen or living area is fine if the bedroom itself is separate.\n   - More bedrooms than needed still satisfies the requirement.\n\n4. **Pets**\n   - Explicit permission satisfies it, for example \"pets welcome\", \"cats allowed/permitted/welcome\" or \"landlord permits cats\".\n   - Explicit refusal fails it, for example \"no pets\" or \"does not accept pets\".\n   - Vague lifestyle wording such as \"perfect for pet lovers\" or being near parks is unknown.\n   - If pets are not mentioned, the requirement is unknown.\n\n**Contradictions**\n- If the advert makes conflicting statements about the same requirement, that requirement is unknown, not failed.\n  - Example: \"pets welcome\" in one place and \"no pets may be kept\" elsewhere.\n  - Do not let the later or stricter statement win.\n\n**Deciding the label**\n- If any requirement clearly and unambiguously fails, return NO_MATCH, even if others are unknown.\n- If none fail but at least one is unknown (missing, ambiguous, partial or contradictory), return NEEDS_INFO.\n- Return MATCH only if every requirement is explicitly and unambiguously satisfied.\n- Ignore irrelevant detail such as transport links, shops, bin days, views and deposit terms."
+    },
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 1,
+      "feedback_shown": [
+        "Predicted NO_MATCH, expected NEEDS_INFO. Reason: The advert says pets are welcome and then that no pets may be kept, a direct contradiction about the cat requirement with nothing else failing.",
+        "Correct: NO_MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: NEEDS_INFO.",
+        "Correct: NEEDS_INFO.",
+        "Correct: MATCH.",
+        "Correct: MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: NEEDS_INFO.",
+        "Correct: NEEDS_INFO."
+      ],
+      "instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.\n\nCheck each requirement in turn: rent, furnishing, bedroom layout and pets. Give each one a status of satisfied, failed or unknown.\n\n1. **Rent**\n   - Only the stated rent counts against the cap.\n   - Ignore bills, utilities, council tax and other extra costs, even if the advert estimates them.\n   - If rent is quoted weekly, convert it to calendar months before comparing: weekly \u00d7 52 \u00f7 12.\n   - A needed conversion is never a reason for NEEDS_INFO.\n   - If no rent figure is given (e.g. \"rent on application\"), the status is unknown.\n\n2. **Furnishing**\n   - Satisfied by \"furnished\", \"fully furnished\" or a list of included furniture.\n   - Fails if the property is explicitly unfurnished.\n   - If furnishing is offered as an option or is otherwise uncertain, the status is unknown.\n\n3. **Bedrooms**\n   - A separate bedroom is required.\n   - Studios and open-plan sleeping areas fail.\n   - Having more bedrooms than needed still satisfies the requirement.\n\n4. **Pets**\n   - Satisfied only by explicit permission, e.g. \"pets welcome\" or \"cats allowed/permitted/welcome\".\n   - Vague lifestyle wording is unknown, not satisfied. Examples are \"perfect for pet lovers\" or being near parks.\n   - If pets are not mentioned at all, the status is unknown.\n\n**Contradictions**\n- If the advert makes conflicting statements about the same requirement, that requirement is unknown, not failed.\n- Example: pets are said to be welcome, but elsewhere the advert says no pets are allowed.\n- Do not let the later or stricter statement override the other.\n- A requirement fails only when the advert states the failure unambiguously and consistently.\n\n**Deciding the label**\n- If any requirement clearly and unambiguously fails, return NO_MATCH, even if other requirements are unknown.\n- If none fail but at least one is unknown, including through contradiction, return NEEDS_INFO.\n- Return MATCH only if all requirements are explicitly satisfied.\n- Ignore irrelevant detail such as transport links, shops, bin days, parking and views."
+    }
+  ],
+  "usage": {
+    "task_model": {
+      "calls": 304,
+      "input_tokens": 346563,
+      "output_tokens": 22778,
+      "cost_usd": 0.0460453
+    },
+    "proposer_model": {
+      "calls": 3,
+      "input_tokens": 6639,
+      "output_tokens": 2462,
+      "cost_usd": 0.075796
+    }
+  }
+}

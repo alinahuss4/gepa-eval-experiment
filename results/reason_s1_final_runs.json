@@ -1,0 +1,2410 @@
+{
+  "baseline_instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.",
+  "optimized_instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.\n\nCheck each requirement in turn: rent, furnishing, bedroom layout and pets. Give each one a status of satisfied, failed or unknown.\n\n1. **Rent**\n   - Only the stated rent counts against the cap.\n   - Ignore bills, utilities, council tax and other extra costs, even if the advert estimates them.\n   - If rent is quoted weekly, convert it to calendar months before comparing: weekly \u00d7 52 \u00f7 12.\n   - A needed conversion is never a reason for NEEDS_INFO.\n   - If no rent figure is given (e.g. \"rent on application\"), the status is unknown.\n\n2. **Furnishing**\n   - Satisfied by \"furnished\", \"fully furnished\" or a list of included furniture.\n   - Fails if the property is explicitly unfurnished.\n   - If furnishing is offered as an option or is otherwise uncertain, the status is unknown.\n\n3. **Bedrooms**\n   - A separate bedroom is required.\n   - Studios and open-plan sleeping areas fail.\n   - Having more bedrooms than needed still satisfies the requirement.\n\n4. **Pets**\n   - Satisfied only by explicit permission, e.g. \"pets welcome\" or \"cats allowed/permitted/welcome\".\n   - Vague lifestyle wording is unknown, not satisfied. Examples are \"perfect for pet lovers\" or being near parks.\n   - If pets are not mentioned at all, the status is unknown.\n\n**Contradictions**\n- If the advert makes conflicting statements about the same requirement, that requirement is unknown, not failed.\n- Example: pets are said to be welcome, but elsewhere the advert says no pets are allowed.\n- Do not let the later or stricter statement override the other.\n- A requirement fails only when the advert states the failure unambiguously and consistently.\n\n**Deciding the label**\n- If any requirement clearly and unambiguously fails, return NO_MATCH, even if other requirements are unknown.\n- If none fail but at least one is unknown, including through contradiction, return NEEDS_INFO.\n- Return MATCH only if all requirements are explicitly satisfied.\n- Ignore irrelevant detail such as transport links, shops, bin days, parking and views.",
+  "runs": {
+    "optimized_test_run1": {
+      "split": "test",
+      "n": 40,
+      "correct": 39,
+      "accuracy": 0.975,
+      "cases": [
+        {
+          "id": "test-01",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-02",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-03",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent exactly at cap",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-04",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit"
+          ]
+        },
+        {
+          "id": "test-05",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "key facts buried in long text",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "test-06",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "bills to be ignored",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-07",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-08",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "self-contained wording variation"
+          ]
+        },
+        {
+          "id": "test-09",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "irrelevant details",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-10",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-11",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent close to limit",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-12",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "furnishing wording variation"
+          ]
+        },
+        {
+          "id": "test-13",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-14",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-15",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-16",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-17",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "room in shared flat",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-18",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "unfurnished",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-19",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "no pets",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-20",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-21",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "test-22",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "two definite failures",
+            "studio",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-23",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "no pets",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "test-24",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside conditional information"
+          ]
+        },
+        {
+          "id": "test-25",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "test-26",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-27",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-28",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "test-29",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "test-30",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "part-furnished"
+          ]
+        },
+        {
+          "id": "test-31",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "furnishing optional"
+          ]
+        },
+        {
+          "id": "test-32",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "furnishing not stated",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "test-33",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "pets not mentioned",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "test-34",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement"
+          ]
+        },
+        {
+          "id": "test-35",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement",
+            "furnishing"
+          ]
+        },
+        {
+          "id": "test-36",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "test-37",
+          "predicted": "NO_MATCH",
+          "expected": "NEEDS_INFO",
+          "correct": false,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "test-38",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction",
+            "rent"
+          ]
+        },
+        {
+          "id": "test-39",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "rent not stated"
+          ]
+        },
+        {
+          "id": "test-40",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "bedroom count not stated"
+          ]
+        }
+      ]
+    },
+    "optimized_test_run2": {
+      "split": "test",
+      "n": 40,
+      "correct": 40,
+      "accuracy": 1.0,
+      "cases": [
+        {
+          "id": "test-01",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-02",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-03",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent exactly at cap",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-04",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit"
+          ]
+        },
+        {
+          "id": "test-05",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "key facts buried in long text",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "test-06",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "bills to be ignored",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-07",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-08",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "self-contained wording variation"
+          ]
+        },
+        {
+          "id": "test-09",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "irrelevant details",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-10",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-11",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent close to limit",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-12",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "furnishing wording variation"
+          ]
+        },
+        {
+          "id": "test-13",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-14",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-15",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-16",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-17",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "room in shared flat",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-18",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "unfurnished",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-19",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "no pets",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-20",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-21",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "test-22",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "two definite failures",
+            "studio",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-23",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "no pets",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "test-24",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside conditional information"
+          ]
+        },
+        {
+          "id": "test-25",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "test-26",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-27",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-28",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "test-29",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "test-30",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "part-furnished"
+          ]
+        },
+        {
+          "id": "test-31",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "furnishing optional"
+          ]
+        },
+        {
+          "id": "test-32",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "furnishing not stated",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "test-33",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "pets not mentioned",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "test-34",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement"
+          ]
+        },
+        {
+          "id": "test-35",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement",
+            "furnishing"
+          ]
+        },
+        {
+          "id": "test-36",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "test-37",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "test-38",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction",
+            "rent"
+          ]
+        },
+        {
+          "id": "test-39",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "rent not stated"
+          ]
+        },
+        {
+          "id": "test-40",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "bedroom count not stated"
+          ]
+        }
+      ]
+    },
+    "optimized_test_run3": {
+      "split": "test",
+      "n": 40,
+      "correct": 39,
+      "accuracy": 0.975,
+      "cases": [
+        {
+          "id": "test-01",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-02",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-03",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent exactly at cap",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-04",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit"
+          ]
+        },
+        {
+          "id": "test-05",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "key facts buried in long text",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "test-06",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "bills to be ignored",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-07",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-08",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "self-contained wording variation"
+          ]
+        },
+        {
+          "id": "test-09",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "irrelevant details",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-10",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-11",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent close to limit",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-12",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "furnishing wording variation"
+          ]
+        },
+        {
+          "id": "test-13",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-14",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-15",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-16",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-17",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "room in shared flat",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-18",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "unfurnished",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-19",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "no pets",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-20",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-21",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "test-22",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "two definite failures",
+            "studio",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-23",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "no pets",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "test-24",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside conditional information"
+          ]
+        },
+        {
+          "id": "test-25",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "test-26",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-27",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-28",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "test-29",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "test-30",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "part-furnished"
+          ]
+        },
+        {
+          "id": "test-31",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "furnishing optional"
+          ]
+        },
+        {
+          "id": "test-32",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "furnishing not stated",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "test-33",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "pets not mentioned",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "test-34",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement"
+          ]
+        },
+        {
+          "id": "test-35",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement",
+            "furnishing"
+          ]
+        },
+        {
+          "id": "test-36",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "test-37",
+          "predicted": "NO_MATCH",
+          "expected": "NEEDS_INFO",
+          "correct": false,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "test-38",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction",
+            "rent"
+          ]
+        },
+        {
+          "id": "test-39",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "rent not stated"
+          ]
+        },
+        {
+          "id": "test-40",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "bedroom count not stated"
+          ]
+        }
+      ]
+    },
+    "optimized_test_run4": {
+      "split": "test",
+      "n": 40,
+      "correct": 40,
+      "accuracy": 1.0,
+      "cases": [
+        {
+          "id": "test-01",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-02",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-03",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent exactly at cap",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-04",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit"
+          ]
+        },
+        {
+          "id": "test-05",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "key facts buried in long text",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "test-06",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "bills to be ignored",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-07",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-08",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "self-contained wording variation"
+          ]
+        },
+        {
+          "id": "test-09",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "irrelevant details",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-10",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-11",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent close to limit",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-12",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "furnishing wording variation"
+          ]
+        },
+        {
+          "id": "test-13",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-14",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-15",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-16",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-17",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "room in shared flat",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-18",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "unfurnished",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-19",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "no pets",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-20",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-21",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "test-22",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "two definite failures",
+            "studio",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-23",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "no pets",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "test-24",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside conditional information"
+          ]
+        },
+        {
+          "id": "test-25",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "test-26",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-27",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-28",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "test-29",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "test-30",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "part-furnished"
+          ]
+        },
+        {
+          "id": "test-31",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "furnishing optional"
+          ]
+        },
+        {
+          "id": "test-32",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "furnishing not stated",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "test-33",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "pets not mentioned",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "test-34",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement"
+          ]
+        },
+        {
+          "id": "test-35",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement",
+            "furnishing"
+          ]
+        },
+        {
+          "id": "test-36",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "test-37",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "test-38",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction",
+            "rent"
+          ]
+        },
+        {
+          "id": "test-39",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "rent not stated"
+          ]
+        },
+        {
+          "id": "test-40",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "bedroom count not stated"
+          ]
+        }
+      ]
+    },
+    "optimized_test_run5": {
+      "split": "test",
+      "n": 40,
+      "correct": 39,
+      "accuracy": 0.975,
+      "cases": [
+        {
+          "id": "test-01",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-02",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-03",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent exactly at cap",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-04",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit"
+          ]
+        },
+        {
+          "id": "test-05",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "key facts buried in long text",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "test-06",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "bills to be ignored",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-07",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-08",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "self-contained wording variation"
+          ]
+        },
+        {
+          "id": "test-09",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "irrelevant details",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-10",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-11",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent close to limit",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-12",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "furnishing wording variation"
+          ]
+        },
+        {
+          "id": "test-13",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "test-14",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-15",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-16",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-17",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "room in shared flat",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-18",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "unfurnished",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-19",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "no pets",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-20",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-21",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "test-22",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "two definite failures",
+            "studio",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-23",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "no pets",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "test-24",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside conditional information"
+          ]
+        },
+        {
+          "id": "test-25",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "test-26",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "test-27",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "test-28",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "test-29",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "test-30",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "part-furnished"
+          ]
+        },
+        {
+          "id": "test-31",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "furnishing optional"
+          ]
+        },
+        {
+          "id": "test-32",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "furnishing not stated",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "test-33",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "pets not mentioned",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "test-34",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement"
+          ]
+        },
+        {
+          "id": "test-35",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement",
+            "furnishing"
+          ]
+        },
+        {
+          "id": "test-36",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "test-37",
+          "predicted": "NO_MATCH",
+          "expected": "NEEDS_INFO",
+          "correct": false,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "test-38",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction",
+            "rent"
+          ]
+        },
+        {
+          "id": "test-39",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "rent not stated"
+          ]
+        },
+        {
+          "id": "test-40",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "bedroom count not stated"
+          ]
+        }
+      ]
+    },
+    "optimized_train": {
+      "split": "train",
+      "n": 30,
+      "correct": 30,
+      "accuracy": 1.0,
+      "cases": [
+        {
+          "id": "train-01",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "train-02",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "train-03",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent close to limit",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "train-04",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "key facts buried in long text",
+            "irrelevant details"
+          ]
+        },
+        {
+          "id": "train-05",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "irrelevant details",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "train-06",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "bills to be ignored",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "train-07",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit"
+          ]
+        },
+        {
+          "id": "train-08",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match",
+            "rent close to limit"
+          ]
+        },
+        {
+          "id": "train-09",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "self-contained wording variation"
+          ]
+        },
+        {
+          "id": "train-10",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "bills to be ignored",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "train-11",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward failure",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "train-12",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward failure",
+            "studio"
+          ]
+        },
+        {
+          "id": "train-13",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward failure",
+            "unfurnished"
+          ]
+        },
+        {
+          "id": "train-14",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward failure",
+            "no pets"
+          ]
+        },
+        {
+          "id": "train-15",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward failure",
+            "room in shared flat"
+          ]
+        },
+        {
+          "id": "train-16",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "train-17",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside missing information"
+          ]
+        },
+        {
+          "id": "train-18",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "rent close to limit",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "train-19",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward failure",
+            "no pets"
+          ]
+        },
+        {
+          "id": "train-20",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "two definite failures",
+            "studio",
+            "rent over cap"
+          ]
+        },
+        {
+          "id": "train-21",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "train-22",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "train-23",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "furnishing not stated"
+          ]
+        },
+        {
+          "id": "train-24",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "pets not mentioned",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "train-25",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "part-furnished"
+          ]
+        },
+        {
+          "id": "train-26",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "furnishing optional"
+          ]
+        },
+        {
+          "id": "train-27",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement"
+          ]
+        },
+        {
+          "id": "train-28",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "train-29",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "rent not stated"
+          ]
+        },
+        {
+          "id": "train-30",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        }
+      ]
+    },
+    "optimized_val": {
+      "split": "val",
+      "n": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "cases": [
+        {
+          "id": "val-01",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "val-02",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "weekly rent",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "val-03",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent close to limit",
+            "straightforward match"
+          ]
+        },
+        {
+          "id": "val-04",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "rent over cap",
+            "rent close to limit"
+          ]
+        },
+        {
+          "id": "val-05",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "studio",
+            "straightforward failure"
+          ]
+        },
+        {
+          "id": "val-06",
+          "predicted": "NO_MATCH",
+          "expected": "NO_MATCH",
+          "correct": true,
+          "scenarios": [
+            "definite failure alongside conditional information"
+          ]
+        },
+        {
+          "id": "val-07",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "conditional pet permission"
+          ]
+        },
+        {
+          "id": "val-08",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "missing information",
+            "furnishing not stated",
+            "key facts buried in long text"
+          ]
+        },
+        {
+          "id": "val-09",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "contradiction"
+          ]
+        },
+        {
+          "id": "val-10",
+          "predicted": "NEEDS_INFO",
+          "expected": "NEEDS_INFO",
+          "correct": true,
+          "scenarios": [
+            "marketing language implying a requirement"
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "task_model": {
+      "calls": 240,
+      "input_tokens": 284542,
+      "output_tokens": 17819,
+      "cost_usd": 0.0373637
+    }
+  }
+}

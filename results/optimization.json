@@ -1,0 +1,43 @@
+{
+  "max_metric_calls": 300,
+  "reflection_minibatch_size": 12,
+  "task_model": "anthropic:claude-haiku-5-5",
+  "proposer_model": "anthropic:claude-opus-5-5",
+  "baseline_instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.",
+  "best_instruction": "Assess the advert against the supplied requirements and return MATCH, NO_MATCH or NEEDS_INFO.\n\n1. **Check each requirement separately.** For each one, decide whether the advert satisfies it, clearly violates it, or leaves it unresolved.\n\n2. **Use only what the advert states.** Ignore marketing filler such as local amenities, history and the reasons tenants are leaving. Read the whole advert, including small print and tenancy notes.\n\n3. **Treat a requirement as unresolved when:**\n   - the advert says nothing relevant to it;\n   - it is offered as an option or depends on something not stated (e.g., \"furnished or unfurnished\");\n   - the advert contradicts itself about it (e.g., pets welcome in one sentence, no pets in another). Never resolve a contradiction by picking one statement. A self-contradiction is unresolved, not a violation.\n\n4. **Normalise figures before comparing them.**\n   - Convert weekly rent to monthly by multiplying by 52 and dividing by 12.\n   - Compare only the stated rent unless the requirements say otherwise. Bills quoted separately as extras or estimates do not change the rent figure.\n\n5. **Check property type carefully.**\n   - A studio or open-plan layout has no separate bedroom.\n   - A room in a house share is not a self-contained flat.\n   - More bedrooms than required is acceptable unless a requirement excludes it.\n\n6. **Decide the label in this order:**\n   - If any requirement is clearly violated, return NO_MATCH. This applies even if other requirements are unresolved.\n   - Otherwise, if any requirement is unresolved, return NEEDS_INFO.\n   - Otherwise, return MATCH.",
+  "best_score": null,
+  "candidates_proposed": [
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 1,
+      "feedback_shown": [
+        "Predicted NO_MATCH, expected NEEDS_INFO. Reason: The advert says pets are welcome and then that no pets may be kept, a direct contradiction about the cat requirement with nothing else failing.",
+        "Correct: MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: MATCH.",
+        "Correct: MATCH.",
+        "Correct: MATCH.",
+        "Correct: NEEDS_INFO.",
+        "Correct: NO_MATCH."
+      ],
+      "instruction": "Assess the advert against the supplied requirements and return MATCH, NO_MATCH or NEEDS_INFO.\n\n1. **Check each requirement separately.** For each one, decide whether the advert satisfies it, clearly violates it, or leaves it unresolved.\n\n2. **Use only what the advert states.** Ignore marketing filler such as local amenities, history and the reasons tenants are leaving. Read the whole advert, including small print and tenancy notes.\n\n3. **Treat a requirement as unresolved when:**\n   - the advert says nothing relevant to it;\n   - it is offered as an option or depends on something not stated (e.g., \"furnished or unfurnished\");\n   - the advert contradicts itself about it (e.g., pets welcome in one sentence, no pets in another). Never resolve a contradiction by picking one statement. A self-contradiction is unresolved, not a violation.\n\n4. **Normalise figures before comparing them.**\n   - Convert weekly rent to monthly by multiplying by 52 and dividing by 12.\n   - Compare only the stated rent unless the requirements say otherwise. Bills quoted separately as extras or estimates do not change the rent figure.\n\n5. **Check property type carefully.**\n   - A studio or open-plan layout has no separate bedroom.\n   - A room in a house share is not a self-contained flat.\n   - More bedrooms than required is acceptable unless a requirement excludes it.\n\n6. **Decide the label in this order:**\n   - If any requirement is clearly violated, return NO_MATCH. This applies even if other requirements are unresolved.\n   - Otherwise, if any requirement is unresolved, return NEEDS_INFO.\n   - Otherwise, return MATCH."
+    }
+  ],
+  "usage": {
+    "task_model": {
+      "calls": 308,
+      "input_tokens": 289110,
+      "output_tokens": 21587,
+      "cost_usd": 0.0397045
+    },
+    "proposer_model": {
+      "calls": 1,
+      "input_tokens": 1803,
+      "output_tokens": 684,
+      "cost_usd": 0.020892
+    }
+  }
+}

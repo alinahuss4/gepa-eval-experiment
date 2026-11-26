@@ -1,0 +1,82 @@
+{
+  "max_metric_calls": 300,
+  "reflection_minibatch_size": 12,
+  "seed": 2,
+  "task_model": "anthropic:claude-haiku-5-5",
+  "proposer_model": "anthropic:claude-opus-5-5",
+  "feedback_mode": "score",
+  "eval_context": "minimal",
+  "baseline_instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.",
+  "best_instruction": "Assess the advert against each supplied requirement in turn. Then return MATCH, NO_MATCH or NEEDS_INFO.\n\n**How to check each requirement**\n\n1. **Rent**\n   - If rent is given per week, convert it to monthly as weekly \u00d7 52 \u00f7 12. Compare the result with the budget. Do not compare the weekly figure directly, and do not guess.\n   - Rent exactly equal to the budget is within budget.\n   - Compare the stated rent only. Extra bills or estimated running costs do not count towards it unless a requirement explicitly says they should.\n2. **Bedrooms**\n   - Check that the bedroom requirement is explicitly met.\n   - A studio, or a layout where sleeping happens in the open-plan space, does not count as a separate bedroom.\n   - An open-plan kitchen or living area does not matter if the advert states a separate bedroom. That still meets the requirement.\n3. **Other requirements (e.g. furnishing, pets)**\n   - Each must be clearly and unconditionally satisfied to count as met.\n   - A plain positive statement counts as satisfied. Examples are \"cats allowed\", \"cats allowed by the landlord\", \"pets welcome\" and \"furnished\".\n   - Saying who gives the permission does not make it conditional. Only wording that makes the outcome uncertain does, such as \"subject to approval\", \"considered\", \"negotiable\", \"on request\" or \"by arrangement\".\n   - Vague lifestyle wording is not a confirmation. For example, \"perfect for pet lovers\" or \"near parks\" says nothing firm about pets.\n\n**Choosing the label**\n\n- **NO_MATCH:** Use only when the advert clearly fails at least one requirement. Examples are:\n  - rent over budget\n  - no separate bedroom, or too few bedrooms\n  - an explicit \"no pets\"\n  - explicitly unfurnished when furnished is required\n- **NEEDS_INFO:** Use when nothing clearly fails but at least one requirement is uncertain. A requirement is uncertain when any of these apply:\n  - It is only partially met. For example, \"part-furnished\" is not the same as \"furnished\".\n  - It is conditional or optional. For example, \"subject to landlord approval\", \"pets considered\" or \"furnished or unfurnished\".\n  - The advert contradicts itself about it.\n  - It is not mentioned at all.\n- **MATCH:** Use when every requirement is explicitly satisfied. Do not invent doubt where the advert makes a plain, unqualified statement. Irrelevant details, such as layout of other rooms, bills or location, do not create uncertainty.\n\n**Priority:** A clear failure on any requirement gives NO_MATCH. Otherwise, any genuine uncertainty gives NEEDS_INFO. Otherwise, the result is MATCH.",
+  "best_score": null,
+  "candidates_proposed": [
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 3,
+      "feedback_shown": [
+        "{\"accuracy\": 0.0}",
+        "{\"accuracy\": 0.0}",
+        "{\"accuracy\": 0.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}"
+      ],
+      "instruction": "Assess the advert against each supplied requirement in turn. Then return MATCH, NO_MATCH or NEEDS_INFO.\n\n**How to check each requirement**\n\n1. **Rent:** If rent is given per week, convert it to monthly as weekly \u00d7 52 \u00f7 12. Compare the result with the budget. Do not compare the weekly figure directly, and do not guess.\n2. **Bedrooms:** Check that the bedroom requirement is explicitly met. A studio or open-plan layout does not count as a separate bedroom.\n3. **Other requirements (e.g. furnishing, pets):** Each must be clearly and unconditionally satisfied to count as met.\n\n**Choosing the label**\n\n- **NO_MATCH:** Use only when the advert clearly and unambiguously fails at least one requirement. Examples are rent clearly over budget, no separate bedroom, an explicit \"no pets\", or explicitly unfurnished when furnished is required.\n- **NEEDS_INFO:** Use when no requirement clearly fails but at least one is uncertain. A requirement is uncertain when any of these apply:\n  - It is only partially met. For example, \"part-furnished\" is not the same as \"furnished\".\n  - It is conditional or optional, not confirmed. For example, \"furnished or unfurnished depending on preference\", or \"pets considered\" when a firm yes is needed.\n  - The advert contradicts itself about it. For example, \"pets welcome\" in one place and \"no pets\" elsewhere.\n  - It is not mentioned at all.\n\n  Do not resolve these cases to NO_MATCH or MATCH yourself.\n- **MATCH:** Use only when every requirement is explicitly and unambiguously satisfied.\n\n**Priority:** A clear failure on any requirement gives NO_MATCH, even if other requirements are uncertain. Otherwise, any uncertainty gives NEEDS_INFO. Otherwise, the result is MATCH."
+    },
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 2,
+      "feedback_shown": [
+        "{\"accuracy\": 0.0}",
+        "{\"accuracy\": 0.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}"
+      ],
+      "instruction": "Assess the advert against each supplied requirement in turn. Then return MATCH, NO_MATCH or NEEDS_INFO.\n\n**How to check each requirement**\n\n1. **Rent**\n   - If rent is given per week, convert it to monthly as weekly \u00d7 52 \u00f7 12. Compare the result with the budget. Do not compare the weekly figure directly, and do not guess.\n   - Rent exactly equal to the budget is within budget.\n   - Compare the stated rent only. Extra bills or estimated running costs do not count towards it unless a requirement explicitly says they should.\n2. **Bedrooms**\n   - Check that the bedroom requirement is explicitly met.\n   - A studio, or a layout where sleeping happens in the open-plan space, does not count as a separate bedroom.\n   - An open-plan kitchen or living area does not matter if the advert states a separate bedroom. That still meets the requirement.\n3. **Other requirements (e.g. furnishing, pets)**\n   - Each must be clearly and unconditionally satisfied to count as met.\n   - A plain positive statement counts as satisfied. Examples are \"cats allowed\", \"cats allowed by the landlord\", \"pets welcome\" and \"furnished\".\n   - Saying who gives the permission does not make it conditional. Only wording that makes the outcome uncertain does, such as \"subject to approval\", \"considered\", \"negotiable\", \"on request\" or \"by arrangement\".\n   - Vague lifestyle wording is not a confirmation. For example, \"perfect for pet lovers\" or \"near parks\" says nothing firm about pets.\n\n**Choosing the label**\n\n- **NO_MATCH:** Use only when the advert clearly fails at least one requirement. Examples are:\n  - rent over budget\n  - no separate bedroom, or too few bedrooms\n  - an explicit \"no pets\"\n  - explicitly unfurnished when furnished is required\n- **NEEDS_INFO:** Use when nothing clearly fails but at least one requirement is uncertain. A requirement is uncertain when any of these apply:\n  - It is only partially met. For example, \"part-furnished\" is not the same as \"furnished\".\n  - It is conditional or optional. For example, \"subject to landlord approval\", \"pets considered\" or \"furnished or unfurnished\".\n  - The advert contradicts itself about it.\n  - It is not mentioned at all.\n- **MATCH:** Use when every requirement is explicitly satisfied. Do not invent doubt where the advert makes a plain, unqualified statement. Irrelevant details, such as layout of other rooms, bills or location, do not create uncertainty.\n\n**Priority:** A clear failure on any requirement gives NO_MATCH. Otherwise, any genuine uncertainty gives NEEDS_INFO. Otherwise, the result is MATCH."
+    },
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 2,
+      "feedback_shown": [
+        "{\"accuracy\": 0.0}",
+        "{\"accuracy\": 0.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}",
+        "{\"accuracy\": 1.0}"
+      ],
+      "instruction": "Assess the advert against each supplied requirement in turn. Then return MATCH, NO_MATCH or NEEDS_INFO.\n\n**How to check each requirement**\n\n1. **Rent**\n   - If rent is given per week, convert it to monthly as weekly \u00d7 52 \u00f7 12. Compare the result with the budget. Do not compare the weekly figure directly, and do not guess.\n   - Rent exactly equal to the budget is within budget.\n   - Compare the stated rent only. Extra bills or estimated running costs do not count towards it unless a requirement explicitly says they should.\n   - If no rent figure is given, the rent requirement is uncertain. \"Rent on application\" is an example.\n2. **Bedrooms**\n   - Check that the bedroom requirement is explicitly met.\n   - A studio, or a layout where sleeping happens in the open-plan space, does not count as a separate bedroom.\n   - An open-plan kitchen or living area does not matter if the advert states a separate bedroom. That still meets the requirement.\n3. **Other requirements (e.g. furnishing, pets)**\n   - Each must be clearly and unconditionally satisfied to count as met.\n   - A plain positive statement counts as satisfied. Examples are \"cats allowed\", \"cats permitted\", \"pets welcome\" and \"furnished\".\n   - Saying who gives the permission does not make it conditional. Only wording that makes the outcome uncertain does, such as \"subject to approval\", \"considered\", \"negotiable\", \"on request\" or \"by arrangement\".\n   - Vague lifestyle wording is not a confirmation. \"Perfect for pet lovers\" is an example.\n\n**Read the whole advert before deciding any requirement**\n\n- Gather every statement relevant to a requirement, including small print, tenancy terms and notes near the end.\n- If the advert says both yes and no about the same requirement, treat that requirement as **contradictory, and therefore uncertain**. An example is \"pets welcome\" in one place and \"no pets may be kept\" in another.\n- A contradiction is not a clear failure. Do not let the negative statement win. Do not let the positive statement win either.\n\n**Choosing the label**\n\n- **NO_MATCH:** Use only when the advert clearly and consistently fails at least one requirement. Examples are:\n  - rent over budget\n  - no separate bedroom, or too few bedrooms\n  - \"no pets\" with no conflicting statement elsewhere\n  - explicitly unfurnished when furnished is required\n- **NEEDS_INFO:** Use when nothing clearly fails but at least one requirement is uncertain. A requirement is uncertain when any of these apply:\n  - It is only partially met. For example, \"part-furnished\" is not the same as \"furnished\".\n  - It is conditional or optional. For example, \"subject to landlord approval\" or \"furnished or unfurnished\".\n  - The advert contradicts itself about it.\n  - It is not mentioned at all.\n- **MATCH:** Use when every requirement is explicitly satisfied, with no contradiction elsewhere in the advert. Do not invent doubt where the advert makes a plain, unqualified statement. Irrelevant details do not create uncertainty, such as the layout of other rooms, bills, deposit or location.\n\n**Priority:** A clear, uncontradicted failure on any requirement gives NO_MATCH. Otherwise, any genuine uncertainty gives NEEDS_INFO, and contradictions count as uncertainty. Otherwise, the result is MATCH."
+    }
+  ],
+  "usage": {
+    "task_model": {
+      "calls": 304,
+      "input_tokens": 406804,
+      "output_tokens": 18933,
+      "cost_usd": 0.05014690000000001
+    },
+    "proposer_model": {
+      "calls": 3,
+      "input_tokens": 6443,
+      "output_tokens": 3797,
+      "cost_usd": 0.10171200000000001
+    }
+  }
+}

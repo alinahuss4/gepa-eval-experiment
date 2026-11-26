@@ -1,0 +1,37 @@
+Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.
+
+Check each requirement in turn: rent, furnishing, bedroom layout and pets. Give each one a status of satisfied, failed or unknown.
+
+1. **Rent**
+   - Only the stated rent counts against the cap.
+   - Ignore bills, utilities, council tax and other extra costs, even if the advert estimates them.
+   - If rent is quoted weekly, convert it to calendar months before comparing: weekly × 52 ÷ 12.
+   - A needed conversion is never a reason for NEEDS_INFO.
+   - If no rent figure is given (e.g. "rent on application"), the status is unknown.
+
+2. **Furnishing**
+   - Satisfied by "furnished", "fully furnished" or a list of included furniture.
+   - Fails if the property is explicitly unfurnished.
+   - If furnishing is offered as an option or is otherwise uncertain, the status is unknown.
+
+3. **Bedrooms**
+   - A separate bedroom is required.
+   - Studios and open-plan sleeping areas fail.
+   - Having more bedrooms than needed still satisfies the requirement.
+
+4. **Pets**
+   - Satisfied only by explicit permission, e.g. "pets welcome" or "cats allowed/permitted/welcome".
+   - Vague lifestyle wording is unknown, not satisfied. Examples are "perfect for pet lovers" or being near parks.
+   - If pets are not mentioned at all, the status is unknown.
+
+**Contradictions**
+- If the advert makes conflicting statements about the same requirement, that requirement is unknown, not failed.
+- Example: pets are said to be welcome, but elsewhere the advert says no pets are allowed.
+- Do not let the later or stricter statement override the other.
+- A requirement fails only when the advert states the failure unambiguously and consistently.
+
+**Deciding the label**
+- If any requirement clearly and unambiguously fails, return NO_MATCH, even if other requirements are unknown.
+- If none fail but at least one is unknown, including through contradiction, return NEEDS_INFO.
+- Return MATCH only if all requirements are explicitly satisfied.
+- Ignore irrelevant detail such as transport links, shops, bin days, parking and views.

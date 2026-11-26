@@ -1,0 +1,82 @@
+{
+  "max_metric_calls": 300,
+  "reflection_minibatch_size": 12,
+  "seed": 2,
+  "task_model": "anthropic:claude-haiku-5-5",
+  "proposer_model": "anthropic:claude-opus-5-5",
+  "feedback_mode": "reason",
+  "eval_context": "minimal",
+  "baseline_instruction": "Assess this rental advert against the supplied requirements. Return MATCH, NO_MATCH or NEEDS_INFO.",
+  "best_instruction": "Assess the advert against each supplied requirement separately, then combine the results.\n\n**1. Classify each requirement as one of three outcomes.**\n- **Satisfied**: the advert explicitly confirms it. Equivalent wording counts.\n  - \"Pets welcome\", \"cats allowed\" or \"cats allowed by the landlord\" all satisfy a cat requirement. A plain statement that the landlord allows something is a confirmation, not a hedge.\n  - \"Self-contained maisonette with own front door\" counts as a self-contained property.\n- **Failed**: the advert explicitly contradicts it. Examples:\n  - \"unfurnished\"\n  - \"no pets\"\n  - a studio, or a combined living and sleeping space, when a separate bedroom is required\n  - rent above the limit\n- **Unclear**: the advert is silent, partial, conditional or self-contradictory on the point. Treat these as unclear, not failed:\n  - partial states such as \"part-furnished\"\n  - either/or offers such as \"furnished or unfurnished\"\n  - hedged or conditional permission such as \"considered\", \"by negotiation\" or \"subject to landlord approval\"\n  - lifestyle hints that do not state permission, such as \"perfect for pet lovers\" or \"near parks\"\n  - statements that conflict within the advert\n\n**2. Judge each requirement only on the feature it concerns.**\n- An open-plan kitchen or living area does not affect a separate-bedroom requirement. If the advert states a separate bedroom, that requirement is satisfied, even if other rooms are open-plan.\n- Only a studio, or sleeping space inside the living area, fails a separate-bedroom requirement.\n\n**3. Normalise rent before comparing.**\n- Convert weekly rent to monthly by multiplying by 52 and dividing by 12.\n- Compare the stated rent figure itself. Ignore separately mentioned bills or estimates unless the requirement explicitly covers them.\n- A figure exactly equal to the limit, or below it, is **satisfied**, not unclear.\n- A figure above the limit fails.\n\n**4. Decide the label.**\n- If any requirement is **failed**, return NO_MATCH.\n- Otherwise, if any requirement is **unclear**, return NEEDS_INFO.\n- If every requirement is **satisfied**, return MATCH. Do not downgrade to NEEDS_INFO out of general caution once every requirement is explicitly met.\n\n**5. Keep ambiguity and failure separate.**\n- Never return NO_MATCH because of an unclear or contradictory statement alone.\n- Ignore features not covered by the requirements, such as balconies, parking, gyms, decor or location.",
+  "best_score": null,
+  "candidates_proposed": [
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 2,
+      "feedback_shown": [
+        "Predicted NO_MATCH, expected NEEDS_INFO. Reason: Part-furnished neither confirms nor denies the furnished requirement, so it is ambiguous while nothing else fails.",
+        "Predicted NO_MATCH, expected NEEDS_INFO. Reason: The advert says pets are welcome and then that no pets may be kept, a direct contradiction about the cat requirement with nothing else failing.",
+        "Correct: NO_MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: NEEDS_INFO.",
+        "Correct: MATCH.",
+        "Correct: MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: MATCH."
+      ],
+      "instruction": "Assess the advert against each supplied requirement separately, then combine the results.\n\n**1. Classify each requirement as one of three outcomes.**\n- **Satisfied**: the advert explicitly and unambiguously confirms it. Equivalent wording counts. For example, \"pets welcome\" or \"landlord permits cats\" satisfies a cat requirement, and \"self-contained maisonette with own front door\" counts as a self-contained property.\n- **Failed**: the advert explicitly and unambiguously contradicts it. Examples are \"unfurnished\", \"no pets\", a studio or open-plan layout when a separate bedroom is required, or rent over the limit.\n- **Unclear**: the advert is silent, partial, conditional or self-contradictory on the point. Treat these as unclear, not failed:\n  - partial states such as \"part-furnished\"\n  - either/or offers such as \"furnished or unfurnished\"\n  - hedged permission such as \"considered\" or \"by negotiation\"\n  - statements that conflict within the advert, such as \"pets welcome\" followed by \"no pets may be kept\"\n\n**2. Normalise rent before comparing.**\n- Convert weekly rent to monthly by multiplying by 52 and dividing by 12.\n- Then compare against the limit.\n- A figure at or below the limit passes. A figure above it fails.\n\n**3. Decide the label.**\n- If any requirement is **failed**, return NO_MATCH.\n- Otherwise, if any requirement is **unclear**, return NEEDS_INFO.\n- Only if every requirement is **satisfied**, return MATCH.\n\n**4. Do not let ambiguity become a failure.**\n- Never return NO_MATCH because of an unclear or contradictory statement alone.\n- NO_MATCH requires a clear failure on at least one requirement.\n- Ignore features not covered by the requirements, such as balconies, gyms or decor."
+    },
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 2,
+      "feedback_shown": [
+        "Predicted NEEDS_INFO, expected MATCH. Reason: Exactly GBP 1,700 per calendar month passes the cap, and the flat is furnished with a separate bedroom and cats are allowed.",
+        "Predicted NEEDS_INFO, expected MATCH. Reason: Exactly GBP 1,700 per calendar month passes the cap, and the flat is furnished with a separate bedroom and cats are allowed.",
+        "Correct: NEEDS_INFO.",
+        "Correct: MATCH.",
+        "Correct: NEEDS_INFO.",
+        "Correct: NO_MATCH.",
+        "Correct: NEEDS_INFO.",
+        "Correct: NEEDS_INFO.",
+        "Correct: NO_MATCH.",
+        "Correct: NEEDS_INFO."
+      ],
+      "instruction": "Assess the advert against each supplied requirement separately, then combine the results.\n\n**1. Classify each requirement as one of three outcomes.**\n- **Satisfied**: the advert explicitly confirms it. Equivalent wording counts.\n  - \"Pets welcome\", \"cats allowed\" or \"cats allowed by the landlord\" all satisfy a cat requirement. A plain statement that the landlord allows something is a confirmation, not a hedge.\n  - \"Self-contained maisonette with own front door\" counts as a self-contained property.\n- **Failed**: the advert explicitly contradicts it. Examples:\n  - \"unfurnished\"\n  - \"no pets\"\n  - a studio, or a combined living and sleeping space, when a separate bedroom is required\n  - rent above the limit\n- **Unclear**: the advert is silent, partial, conditional or self-contradictory on the point. Treat these as unclear, not failed:\n  - partial states such as \"part-furnished\"\n  - either/or offers such as \"furnished or unfurnished\"\n  - hedged or conditional permission such as \"considered\", \"by negotiation\" or \"subject to landlord approval\"\n  - lifestyle hints that do not state permission, such as \"perfect for pet lovers\" or \"near parks\"\n  - statements that conflict within the advert\n\n**2. Judge each requirement only on the feature it concerns.**\n- An open-plan kitchen or living area does not affect a separate-bedroom requirement. If the advert states a separate bedroom, that requirement is satisfied, even if other rooms are open-plan.\n- Only a studio, or sleeping space inside the living area, fails a separate-bedroom requirement.\n\n**3. Normalise rent before comparing.**\n- Convert weekly rent to monthly by multiplying by 52 and dividing by 12.\n- Compare the stated rent figure itself. Ignore separately mentioned bills or estimates unless the requirement explicitly covers them.\n- A figure exactly equal to the limit, or below it, is **satisfied**, not unclear.\n- A figure above the limit fails.\n\n**4. Decide the label.**\n- If any requirement is **failed**, return NO_MATCH.\n- Otherwise, if any requirement is **unclear**, return NEEDS_INFO.\n- If every requirement is **satisfied**, return MATCH. Do not downgrade to NEEDS_INFO out of general caution once every requirement is explicitly met.\n\n**5. Keep ambiguity and failure separate.**\n- Never return NO_MATCH because of an unclear or contradictory statement alone.\n- Ignore features not covered by the requirements, such as balconies, parking, gyms, decor or location."
+    },
+    {
+      "component": "instructions",
+      "examples_shown": 10,
+      "incorrect_shown": 1,
+      "feedback_shown": [
+        "Predicted NEEDS_INFO, expected MATCH. Reason: GBP 380 per week is GBP 1,646.67 per calendar month, under the cap, and the flat is furnished with two separate bedrooms and pets are welcome.",
+        "Correct: MATCH.",
+        "Correct: NEEDS_INFO.",
+        "Correct: NO_MATCH.",
+        "Correct: NEEDS_INFO.",
+        "Correct: NO_MATCH.",
+        "Correct: NO_MATCH.",
+        "Correct: NEEDS_INFO.",
+        "Correct: NO_MATCH.",
+        "Correct: NEEDS_INFO."
+      ],
+      "instruction": "Assess the advert against each supplied requirement separately, then combine the results.\n\n**1. Classify each requirement as one of three outcomes.**\n- **Satisfied**: the advert explicitly confirms it. Equivalent wording counts.\n  - \"Pets welcome\", \"pets allowed\", \"cats welcome\", \"cats allowed\" and \"the landlord permits cats\" all satisfy a cat requirement. A general pet permission covers cats. A plain statement of permission is a confirmation, not a hedge.\n  - \"Self-contained maisonette with own front door\" counts as a self-contained property.\n  - \"Furnished\", \"furnished throughout\" or \"furnished to a good standard\" satisfy a furnished requirement.\n- **Failed**: the advert explicitly contradicts it. Examples:\n  - \"unfurnished\"\n  - \"no pets\"\n  - a studio, or a combined living and sleeping space, when a separate bedroom is required\n  - rent above the limit after conversion\n- **Unclear**: the advert is silent, partial, conditional or self-contradictory on the point. Treat these as unclear, not failed:\n  - silence, for example no mention of pets at all\n  - partial states such as \"part-furnished\"\n  - either/or offers such as \"furnished or unfurnished\"\n  - hedged permission such as \"considered\", \"by negotiation\" or \"subject to approval\"\n  - lifestyle hints that do not state permission, such as \"perfect for pet lovers\"\n  - statements that conflict within the advert\n\n**2. Judge each requirement only on the feature it concerns.**\n- An open-plan kitchen or living area does not affect a separate-bedroom requirement.\n- If the advert states separate bedrooms, that requirement is satisfied.\n- Only a studio, or sleeping space inside the living area, fails a separate-bedroom requirement.\n\n**3. Normalise rent before comparing.**\n- A weekly rent is a clear, explicit figure. It is never a reason for NEEDS_INFO.\n- Always convert it to monthly: weekly \u00d7 52 \u00f7 12. For example, 380 per week is 1,646.67 per month, and 395 per week is 1,711.67 per month.\n- Do the arithmetic precisely, then compare the result with the limit.\n- At or below the limit is **satisfied**. Above the limit is **failed**.\n- Ignore separately mentioned bills unless the requirement covers them.\n\n**4. Decide the label.**\n- If any requirement is failed, return NO_MATCH.\n- Otherwise, if any requirement is unclear, return NEEDS_INFO.\n- If every requirement is satisfied, return MATCH.\n- Before finalising, list each requirement with its outcome. If none is failed or unclear, you must return MATCH. Do not downgrade out of general caution, or because rent was quoted weekly.\n\n**5. Keep ambiguity and failure separate.**\n- Never return NO_MATCH because of an unclear statement alone.\n- Ignore features not covered by the requirements, such as parking, gyms, views or location."
+    }
+  ],
+  "usage": {
+    "task_model": {
+      "calls": 304,
+      "input_tokens": 358568,
+      "output_tokens": 24998,
+      "cost_usd": 0.048355800000000004
+    },
+    "proposer_model": {
+      "calls": 3,
+      "input_tokens": 6777,
+      "output_tokens": 3134,
+      "cost_usd": 0.089788
+    }
+  }
+}

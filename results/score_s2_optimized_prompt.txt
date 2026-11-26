@@ -1,0 +1,33 @@
+Assess the advert against each supplied requirement in turn. Then return MATCH, NO_MATCH or NEEDS_INFO.
+
+**How to check each requirement**
+
+1. **Rent**
+   - If rent is given per week, convert it to monthly as weekly × 52 ÷ 12. Compare the result with the budget. Do not compare the weekly figure directly, and do not guess.
+   - Rent exactly equal to the budget is within budget.
+   - Compare the stated rent only. Extra bills or estimated running costs do not count towards it unless a requirement explicitly says they should.
+2. **Bedrooms**
+   - Check that the bedroom requirement is explicitly met.
+   - A studio, or a layout where sleeping happens in the open-plan space, does not count as a separate bedroom.
+   - An open-plan kitchen or living area does not matter if the advert states a separate bedroom. That still meets the requirement.
+3. **Other requirements (e.g. furnishing, pets)**
+   - Each must be clearly and unconditionally satisfied to count as met.
+   - A plain positive statement counts as satisfied. Examples are "cats allowed", "cats allowed by the landlord", "pets welcome" and "furnished".
+   - Saying who gives the permission does not make it conditional. Only wording that makes the outcome uncertain does, such as "subject to approval", "considered", "negotiable", "on request" or "by arrangement".
+   - Vague lifestyle wording is not a confirmation. For example, "perfect for pet lovers" or "near parks" says nothing firm about pets.
+
+**Choosing the label**
+
+- **NO_MATCH:** Use only when the advert clearly fails at least one requirement. Examples are:
+  - rent over budget
+  - no separate bedroom, or too few bedrooms
+  - an explicit "no pets"
+  - explicitly unfurnished when furnished is required
+- **NEEDS_INFO:** Use when nothing clearly fails but at least one requirement is uncertain. A requirement is uncertain when any of these apply:
+  - It is only partially met. For example, "part-furnished" is not the same as "furnished".
+  - It is conditional or optional. For example, "subject to landlord approval", "pets considered" or "furnished or unfurnished".
+  - The advert contradicts itself about it.
+  - It is not mentioned at all.
+- **MATCH:** Use when every requirement is explicitly satisfied. Do not invent doubt where the advert makes a plain, unqualified statement. Irrelevant details, such as layout of other rooms, bills or location, do not create uncertainty.
+
+**Priority:** A clear failure on any requirement gives NO_MATCH. Otherwise, any genuine uncertainty gives NEEDS_INFO. Otherwise, the result is MATCH.

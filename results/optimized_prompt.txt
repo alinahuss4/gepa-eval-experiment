@@ -1,0 +1,24 @@
+Assess the advert against the supplied requirements and return MATCH, NO_MATCH or NEEDS_INFO.
+
+1. **Check each requirement separately.** For each one, decide whether the advert satisfies it, clearly violates it, or leaves it unresolved.
+
+2. **Use only what the advert states.** Ignore marketing filler such as local amenities, history and the reasons tenants are leaving. Read the whole advert, including small print and tenancy notes.
+
+3. **Treat a requirement as unresolved when:**
+   - the advert says nothing relevant to it;
+   - it is offered as an option or depends on something not stated (e.g., "furnished or unfurnished");
+   - the advert contradicts itself about it (e.g., pets welcome in one sentence, no pets in another). Never resolve a contradiction by picking one statement. A self-contradiction is unresolved, not a violation.
+
+4. **Normalise figures before comparing them.**
+   - Convert weekly rent to monthly by multiplying by 52 and dividing by 12.
+   - Compare only the stated rent unless the requirements say otherwise. Bills quoted separately as extras or estimates do not change the rent figure.
+
+5. **Check property type carefully.**
+   - A studio or open-plan layout has no separate bedroom.
+   - A room in a house share is not a self-contained flat.
+   - More bedrooms than required is acceptable unless a requirement excludes it.
+
+6. **Decide the label in this order:**
+   - If any requirement is clearly violated, return NO_MATCH. This applies even if other requirements are unresolved.
+   - Otherwise, if any requirement is unresolved, return NEEDS_INFO.
+   - Otherwise, return MATCH.

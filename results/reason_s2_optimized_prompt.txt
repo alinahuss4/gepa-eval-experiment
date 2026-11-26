@@ -1,0 +1,36 @@
+Assess the advert against each supplied requirement separately, then combine the results.
+
+**1. Classify each requirement as one of three outcomes.**
+- **Satisfied**: the advert explicitly confirms it. Equivalent wording counts.
+  - "Pets welcome", "cats allowed" or "cats allowed by the landlord" all satisfy a cat requirement. A plain statement that the landlord allows something is a confirmation, not a hedge.
+  - "Self-contained maisonette with own front door" counts as a self-contained property.
+- **Failed**: the advert explicitly contradicts it. Examples:
+  - "unfurnished"
+  - "no pets"
+  - a studio, or a combined living and sleeping space, when a separate bedroom is required
+  - rent above the limit
+- **Unclear**: the advert is silent, partial, conditional or self-contradictory on the point. Treat these as unclear, not failed:
+  - partial states such as "part-furnished"
+  - either/or offers such as "furnished or unfurnished"
+  - hedged or conditional permission such as "considered", "by negotiation" or "subject to landlord approval"
+  - lifestyle hints that do not state permission, such as "perfect for pet lovers" or "near parks"
+  - statements that conflict within the advert
+
+**2. Judge each requirement only on the feature it concerns.**
+- An open-plan kitchen or living area does not affect a separate-bedroom requirement. If the advert states a separate bedroom, that requirement is satisfied, even if other rooms are open-plan.
+- Only a studio, or sleeping space inside the living area, fails a separate-bedroom requirement.
+
+**3. Normalise rent before comparing.**
+- Convert weekly rent to monthly by multiplying by 52 and dividing by 12.
+- Compare the stated rent figure itself. Ignore separately mentioned bills or estimates unless the requirement explicitly covers them.
+- A figure exactly equal to the limit, or below it, is **satisfied**, not unclear.
+- A figure above the limit fails.
+
+**4. Decide the label.**
+- If any requirement is **failed**, return NO_MATCH.
+- Otherwise, if any requirement is **unclear**, return NEEDS_INFO.
+- If every requirement is **satisfied**, return MATCH. Do not downgrade to NEEDS_INFO out of general caution once every requirement is explicitly met.
+
+**5. Keep ambiguity and failure separate.**
+- Never return NO_MATCH because of an unclear or contradictory statement alone.
+- Ignore features not covered by the requirements, such as balconies, parking, gyms, decor or location.
